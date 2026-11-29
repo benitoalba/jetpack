@@ -76,10 +76,6 @@ class Jetpack_Subscriptions_Widget_Test extends WP_UnitTestCase {
 		);
 	}
 
-	/**
-	 * The email field isn't required on load, so screen readers don't announce it as invalid
-	 * before the visitor submits. The widget's script requires it when the form is submitted.
-	 */
 	public function test_self_hosted_email_field_is_aria_required_instead_of_required() {
 		register_widget( 'Jetpack_Subscriptions_Widget' );
 

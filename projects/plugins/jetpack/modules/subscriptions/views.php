@@ -130,9 +130,6 @@ class Jetpack_Subscriptions_Widget extends WP_Widget {
 	/**
 	 * Enqueue the form's script, which asks for an email when the form is submitted empty.
 	 *
-	 * The email field is only marked aria-required on load, so it isn't announced as invalid
-	 * before the visitor has typed anything.
-	 *
 	 * @since $$next-version$$
 	 */
 	public function enqueue_script() {
@@ -156,7 +153,7 @@ class Jetpack_Subscriptions_Widget extends WP_Widget {
 			return null;
 		}
 
-		// Enqueue styles and the script that asks for an email when the form is submitted empty.
+		// Enqueue styles and scripts.
 		self::enqueue_style();
 		self::enqueue_script();
 
