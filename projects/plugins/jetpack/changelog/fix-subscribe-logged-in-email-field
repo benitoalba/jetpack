@@ -1,0 +1,4 @@
+Significance: patch
+Type: bugfix
+
+Subscribe block: Make the prefilled email of logged-in visitors readable and reachable by keyboard.

@@ -895,8 +895,9 @@ function render_for_website( $data, $classes, $styles ) {
 								esc_attr( $data['subscribe_placeholder'] ),
 								esc_attr( $data['subscribe_email'] ),
 								esc_attr( $subscribe_field_id ),
+								// Readonly, not disabled: browsers keep it readable, and keyboard users can reach the email.
 								( ! empty( $data['subscribe_email'] )
-									? 'disabled title="' . esc_attr__( "You're logged in with this email", 'jetpack' ) . '"'
+									? 'readonly title="' . esc_attr__( "You're logged in with this email", 'jetpack' ) . '"'
 									: ''
 								)
 							);

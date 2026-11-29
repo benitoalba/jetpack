@@ -71,8 +71,7 @@
 			cursor: pointer;
 		}
 
-		input[type="email"]::placeholder,
-		input[type="email"]:disabled {
+		input[type="email"]::placeholder {
 			color: currentColor;
 			opacity: 0.5;
 		}
