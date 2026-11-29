@@ -128,6 +128,24 @@ class Jetpack_Subscriptions_Widget extends WP_Widget {
 	}
 
 	/**
+	 * Enqueue the form's script, which asks for an email when the form is submitted empty.
+	 *
+	 * The email field is only marked aria-required on load, so it isn't announced as invalid
+	 * before the visitor has typed anything.
+	 *
+	 * @since $$next-version$$
+	 */
+	public function enqueue_script() {
+		wp_enqueue_script(
+			'jetpack-subscriptions',
+			plugins_url( 'subscriptions.js', __FILE__ ),
+			array(),
+			JETPACK__VERSION,
+			true
+		);
+	}
+
+	/**
 	 * Renders a full widget either within the context of WordPress widget, or in response to a shortcode.
 	 *
 	 * @param array $args Display arguments including 'before_title', 'after_title', 'before_widget', and 'after_widget'.
@@ -138,8 +156,9 @@ class Jetpack_Subscriptions_Widget extends WP_Widget {
 			return null;
 		}
 
-		// Enqueue styles.
+		// Enqueue styles and the script that asks for an email when the form is submitted empty.
 		self::enqueue_style();
+		self::enqueue_script();
 
 		if ( self::is_jetpack() &&
 			/** This filter is documented in \Automattic\Jetpack\Forms\ContactForm\Contact_Form */
@@ -450,7 +469,7 @@ class Jetpack_Subscriptions_Widget extends WP_Widget {
 							placeholder="%3$s"
 							value=""
 							id="%4$s"
-							required
+							aria-required="true"
 						/>',
 						( ! empty( $email_field_classes )
 							? 'class="' . esc_attr( $email_field_classes ) . '"'
@@ -539,7 +558,7 @@ class Jetpack_Subscriptions_Widget extends WP_Widget {
 							for="<?php echo esc_attr( $subscribe_field_id . '-' . $widget_id ); ?>">
 							<?php echo ! empty( $subscribe_placeholder ) ? esc_html( $subscribe_placeholder ) : esc_html__( 'Email Address:', 'jetpack' ); ?>
 						</label>
-						<input type="email" name="email" autocomplete="email" required="required"
+						<input type="email" name="email" autocomplete="email" aria-required="true"
 							<?php if ( ! empty( $email_field_classes ) ) { ?>
 								class="<?php echo esc_attr( $email_field_classes ); ?> required"
 							<?php } ?>
