@@ -4,30 +4,6 @@ import '../../shared/memberships.scss';
 import domReady from '@wordpress/dom-ready';
 import { showModal, spinner } from '../../shared/memberships';
 
-// @ts-ignore
-function show_iframe_retrieve_subscriptions_from_email() {
-	const form = document.querySelector( '.wp-block-jetpack-subscriptions__container form' );
-	if ( ! form ) {
-		return;
-	}
-
-	if ( ! form.checkValidity() ) {
-		form.reportValidity();
-		return;
-	}
-
-	const email = form.querySelector( 'input[type="email"]' ).value;
-
-	show_iframe( {
-		email,
-		blog: form.dataset.blog,
-		plan: 'newsletter',
-		source: 'jetpack_retrieve_subscriptions',
-		post_access_level: form.dataset.post_access_level,
-		display: 'alternate',
-	} );
-}
-
 function show_iframe( data ) {
 	const params = new URLSearchParams( data );
 
@@ -37,14 +13,6 @@ function show_iframe( data ) {
 }
 
 domReady( function () {
-	const link = document.querySelector( '#jp_retrieve_subscriptions_link' );
-	if ( link ) {
-		link.addEventListener( 'click', function ( event ) {
-			event.preventDefault();
-			show_iframe_retrieve_subscriptions_from_email();
-		} );
-	}
-
 	const forms = document.querySelectorAll( '.wp-block-jetpack-subscriptions__container form' );
 	forms.forEach( form => {
 		if ( ! form.payments_attached ) {
